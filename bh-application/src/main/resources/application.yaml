@@ -1,0 +1,45 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bh-user-service
+    username: postgres
+    password: 233122
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    mapping-resources:
+      - hbm/user-hbm.xml
+      - hbm/role-hbm.xml
+      - hbm/user-role-hbm.xml
+      - hbm/guest-profile-hbm.xml
+      - hbm/staff-profile-hbm.xml
+      - hbm/refresh-token-hbm.xml
+app:
+  jwt:
+    secret: change-me-in-production-0123456789abcdef
+    access-ttl-seconds: 3600
+    refresh-ttl-seconds: 2592000
+server:
+  port: 8081
+
+openapi:
+  base-path: /api
+  user:
+    base-path: ${openapi.base-path}
+
+audit-proof:
+  enabled: true
+  chain-id: user
+  web:
+    enabled: true
+  keys:
+    enabled: true
+    provider: auto
+    algorithm: Ed25519
+    key-id: hotel-user-local
+    auto:
+      directory: /app/audit-keys/user
+  checkpoints:
+    enabled: true
+    initial-delay: PT5S
+    fixed-delay: PT10S
